@@ -41,23 +41,19 @@ VALUES (104,'carter', '24 st '),
 
 SELECT * FROM sys.foreign_keys
 
+CREATE TABLE df(
+alias NVARCHAR(100),
+title VARCHAR(100),
+id VARCHAR(100));
 
-
-BULK INSERT df_restaurants_mia_sphighclass
-FROM 'C:\henrylocal\Module_1\Notebook\df_restaurants_mia_sphighclass.csv'
+BULK INSERT df
+FROM 'C:\henrylocal\Module_1\Notebook\new_df.csv'
 WITH(
-    FORMAT = 'CSV',
     FIRSTROW = 2,
     FIELDTERMINATOR =',',
     ROWTERMINATOR ='\n');
 
-BULK INSERT your_table
-FROM 'C:\henrylocal\Module_1\Notebook\df_restaurants_mia_sphighclass.csv'
-WITH (
-    FORMAT = 'CSV',
-    FIRSTROW = 2, -- Skip header
-    FIELDTERMINATOR = ',',
-    ROWTERMINATOR = '\n'
-);
+
+SELECT * FROM df
 
 
